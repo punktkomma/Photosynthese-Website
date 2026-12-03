@@ -48,6 +48,16 @@ document.querySelectorAll('.shot img').forEach(img => {
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const portalVideo = document.querySelector('.portal video');
+portalVideo?.addEventListener('error', () => {
+  portalVideo.src = 'assets/spiel/tunnel.mp4';
+  portalVideo.preload = 'metadata';
+}, { once: true });
+if (calm) {
+  document.querySelectorAll('.portal video, .clip video, .track figure.wide video')
+    .forEach(video => { video.controls = true; });
+}
+
 // Loops nur abspielen, wenn sichtbar
 if (!calm) {
   const io = new IntersectionObserver(list => list.forEach(e =>
@@ -191,32 +201,12 @@ const desk = document.getElementById('warten');
 if (desk) new IntersectionObserver(([e]) =>
   document.querySelector('.chit').classList.toggle('away', e.isIntersecting)).observe(desk);
 
-// Trailer-Ausschnitte: data-start und data-end sind Sekunden in assets/Trailers.mp4.
-// Fehlt die Datei, bleibt im Portal der Ersatz-Loop und der Streifen unsichtbar.
-const clips = document.querySelectorAll('video[data-trailer]');
-if (clips.length) {
-  const probe = document.createElement('video');
-  probe.preload = 'metadata';
-  probe.onloadedmetadata = () => {
-    clips.forEach(video => {
-      const start = Number(video.dataset.start), end = Number(video.dataset.end);
-      const wrap = video.closest('.clip');
-      if (wrap) wrap.hidden = false;
-      video.loop = false;
-      video.removeAttribute('poster');
-      video.preload = 'metadata';
-      video.src = `assets/Trailers.mp4#t=${start}`;
-      const restart = () => { video.currentTime = start; if (!calm) video.play().catch(() => {}); };
-      video.addEventListener('timeupdate', () => { if (video.currentTime >= end) restart(); });
-      video.addEventListener('ended', restart);
-      // ohne Animationen: Standbild mit Bedienelementen
-      if (calm) video.controls = true;
-      else if (!wrap && video.getBoundingClientRect().top < innerHeight && video.getBoundingClientRect().bottom > 0) video.play().catch(() => {});
-    });
-    window.ScrollTrigger?.refresh();
-  };
-  probe.src = 'assets/Trailers.mp4';
-}
+const clip = document.querySelector('.clip');
+const clipVideo = clip?.querySelector('video');
+clipVideo?.addEventListener('loadeddata', () => {
+  clip.hidden = false;
+  window.ScrollTrigger?.refresh();
+}, { once: true });
 
 // Förderlogos, die noch fehlen, nicht als kaputtes Bild zeigen
 document.querySelectorAll('.logos img').forEach(img => {
