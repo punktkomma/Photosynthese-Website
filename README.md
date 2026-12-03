@@ -1,2 +1,39 @@
-# Photosynthese-Website
-Website für das Videospiel Photosynthese
+# Photosynthese II
+
+Webauftritt des interaktiven Klang- und Krach-Games **Photosynthese II**.
+
+Die Website ist eine statische Anwendung aus HTML, CSS und JavaScript. Sie benötigt kein Build-System und kann direkt auf einem beliebigen Webserver bereitgestellt werden.
+
+
+## Projektstruktur
+
+```text
+index.html       Hauptseite
+datenschutz.html Datenschutzerklärung
+impressum.html   Impressum
+style.css        Gestaltung und Responsive Layout
+script.js        Interaktionen und Medienlogik
+assets/          Bilder, Logos und Videos
+fonts/           Schriftdateien
+vendor/          Drittanbieter-Skripte
+```
+
+## Deployment
+
+Die Inhalte können per FTP/SFTP oder Git-Deployment in das Web-Hauptverzeichnis des Hosters hochgeladen werden. Die Bilder in `assets/` dürfen nicht umbenannt oder verschoben werden, da sie von `index.html` und `script.js` referenziert werden.
+
+Für statisches Hosting reicht es aus, die Datei [index.html](index.html) als Startseite bereitzustellen.
+
+## Hinweise
+
+- Die Website verwendet keine Cookies oder Analyse-Dienste.
+- Die mediale Galerie enthält Bilder im WebP-Format zur Reduzierung der Ladezeiten.
+- Videos werden erst geladen, wenn sie auf der Seite benötigt werden.
+- Die Download-Datei wird in der Produktion über `/photosynthese_II.zip` bereitgestellt.
+
+## Kontakt
+
+- Webseite: [photosynthese.net](https://photosynthese.net/)
+- E-Mail: [i-reply@photosynthese.net](mailto:i-reply@photosynthese.net)
+- GitHub: [punktkomma/Photosynthese](https://github.com/punktkomma/Photosynthese)
+

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photosynthese II – Ein interaktives Klangerlebnis</title>
+<meta name="description" content="Ein surreales, klangbasiertes Indie-Game aus Kassel. Kostenlos für Macs mit Apple Silicon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b8f26b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header>
+  <a class="brand" href="index.html" aria-label="Photosynthese II, Startseite"><span class="logo"></span></a>
+  <nav aria-label="Hauptmenü"><a href="#spiel">Spiel</a><a href="#trailer">Trailer</a><a href="#bilder">Bilder</a><a href="#download">Download</a><a href="#kontakt">Kontakt</a></nav>
+</header>
+<main id="inhalt">
+
+<section class="hero">
+  <video class="bg" data-loop muted loop playsinline preload="metadata" poster="assets/spiel/zellen.jpg" src="assets/spiel/zellen.mp4" aria-hidden="true"></video>
+  <div class="hero-text">
+    <h1><span class="sr">Photosynthese II</span><span class="logo" aria-hidden="true"></span></h1>
+    <p class="lead">Ein Wartezimmer. Eine Uhr. Und Klänge, die dich an Orte ziehen, aus denen du vielleicht nicht fliehen kannst.</p>
+    <p class="actions"><a class="btn" href="#download">Kostenlos laden</a><a class="btn ghost" href="#trailer">Trailer ansehen</a></p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>Bitte warten ✳ Der Nächste bitte ✳ Versichertenkarte bereithalten ✳ </span><span>Bitte warten ✳ Der Nächste bitte ✳ Versichertenkarte bereithalten ✳ </span><span>Bitte warten ✳ Der Nächste bitte ✳ Versichertenkarte bereithalten ✳ </span><span>Bitte warten ✳ Der Nächste bitte ✳ Versichertenkarte bereithalten ✳ </span></div></div>
+
+<div class="portal">
+  <div class="portal-win"><video data-loop data-trailer data-start="47" data-end="55" muted loop playsinline preload="none" poster="assets/spiel/tunnel.jpg" src="assets/spiel/tunnel.mp4" aria-hidden="true"></video></div>
+  <p><span>Der</span> <span>Nächste.</span></p>
+</div>
+
+<section id="warten">
+  <p class="room">Anmeldung</p>
+  <h2>Bitte warten.</h2>
+  <p class="intro">Ziehen Sie eine Nummer. Danach passiert lange nichts.</p>
+  <div class="desk">
+    <div class="card take">
+      <p class="step">1 · Nummer ziehen</p>
+      <button type="button" class="btn" id="pull">Nummer ziehen</button>
+      <div class="printer">
+        <p class="empty">Keine Nummer. Keine Hoffnung.</p>
+        <div id="ticket" hidden>
+          <span>Ihre Nummer</span><b id="mine">–</b><span id="stamp"></span><span>Bitte nicht verlieren. (Passiert öfter)</span>
+        </div>
+      </div>
+    </div>
+    <div class="card wait">
+      <p class="step">2 · Warten</p>
+      <p class="label">Jetzt aufgerufen</p>
+      <b id="called">003</b>
+      <p id="ahead">Sie haben noch keine Nummer.</p>
+      <div class="chairs" aria-hidden="true"></div>
+      <p class="label">11 Stühle belegt. Der freie ist reserviert.</p>
+      <p id="say" role="status">Die durchschnittliche Wartezeit beträgt ja.</p>
+    </div>
+  </div>
+  <div class="actions"><button class="btn ghost" type="button" id="skip">Ich habe nur eine kurze Frage</button><button class="btn ghost" type="button" id="sound" aria-pressed="false">Gong: aus</button></div>
+  <p class="muted">Der Download funktioniert auch ohne Nummer. Sagen Sie es nicht der Anmeldung.</p>
+</section>
+
+<section id="spiel">
+  <p class="room">Zimmer 1 · Anamnese</p><h2>Das Spiel</h2>
+  <div class="cols">
+    <p class="big">Alles beginnt im Wartezimmer einer Arztpraxis: steril, still, die Zeit scheint stehen zu bleiben.</p>
+    <div>
+      <p>Über uns thront der unerbittliche Wächter des Warteraums. Die Uhr. Mit silbernem Rahmen und furchtbar geschmacklos. Das Missverhältnis von erlebter und gemessener Zeit war noch nie so unausweichlich groß. Aber wir haben ja Zeit. Wo sie dann hingeht, wird häufig vergessen.</p>
+      <p>Die Spieler:innen tauchen dabei nicht nur in eine interaktive Klanglandschaft ein, sondern werden durch die Musik selbst in traum(a)hafte Welten gezogen, die als eine Art Flucht vor der Realität dienen könnten, sich aber am Ende oft nur als eine Spiegelung derselben Realität entpuppen.</p>
+      <p>Tauche ein in eine Welt, die auf den ersten Blick unerträglich wirkt – und es dann auch ist. Krachschlandhaften, surreale und saureale Räume, die gleichzeitig vertraut und verstörend sind.</p>
+    </div>
+  </div>
+  <div class="chapters">
+    <article><span>01</span><h3>Der Raum</h3><p>Ein Wartezimmer, das vertraut wirkt und unangenehm zugleich. Die Uhr ist dir nicht ganz geheuer, und im Reiseführer ist auffällig viel negativ markiert.</p></article>
+    <article><span>02</span><h3>Der Klang</h3><p>Eigene Field Recordings und elektronische Kompositionen bilden eine Klanglandschaft, die sich entwickelt und dich weiterzieht.</p></article>
+    <article><span>03</span><h3>Die Welten</h3><p>Traumhafte, manchmal traumatische Orte. Was zunächst wie eine Zuflucht aussieht, entpuppt sich als Spiegel der Lage, der du entkommen wolltest.</p></article>
+  </div>
+  <dl class="facts">
+    <div><dt>Preis</dt><dd>Kostenlos</dd></div>
+    <div><dt>Plattform</dt><dd>macOS, Apple Silicon</dd></div>
+    <div><dt>Sprache</dt><dd>Deutsch</dd></div>
+    <div><dt>Engine</dt><dd>Unreal Engine 5.3</dd></div>
+    <div><dt>Audio</dt><dd>Field Recordings &amp; Elektronik</dd></div>
+  </dl>
+</section>
+
+<div class="clip" hidden>
+  <video data-loop data-trailer data-start="16" data-end="35" muted playsinline preload="none" aria-label="Ausschnitt aus dem Trailer: Menschen"></video>
+</div>
+
+<div id="bilder">
+<div class="dreams" tabindex="0" aria-label="Bildergalerie">
+  <div class="track">
+    <div class="dream-title"><p class="room">Zimmer 3 · Befunde</p><h2>Aus dem<br>Wartezimmer<br>ins Innere →</h2></div>
+    <button class="shot" type="button"><img src="assets/ScreenShot00004.webp" alt="Screenshot 1 aus Photosynthese II" loading="lazy"></button>
+    <button class="shot" type="button"><img src="assets/ScreenShot00011.webp" alt="Screenshot 2 aus Photosynthese II" loading="lazy"></button>
+    <figure><img src="assets/spiel/zellen1.jpg" alt="Rote Kugeln in einem dunklen Gang"></figure>
+    <button class="shot" type="button"><img src="assets/ScreenShot00023.webp" alt="Screenshot 3 aus Photosynthese II" loading="lazy"></button>
+    <button class="shot" type="button"><img src="assets/ScreenShot00008.webp" alt="Screenshot 4 aus Photosynthese II" loading="lazy"></button>
+    <figure class="wide"><video data-loop data-trailer data-start="59" data-end="64" muted playsinline preload="none" aria-label="Ausschnitt aus dem Trailer: Menschen"></video></figure>
+    <button class="shot" type="button"><img src="assets/ScreenShot00022-e1769434679444.webp" alt="Screenshot 5 aus Photosynthese II" loading="lazy"></button>
+    <button class="shot" type="button"><img src="assets/ScreenShot00017-scaled.webp" alt="Screenshot 6 aus Photosynthese II" loading="lazy"></button>
+    <figure class="wide"><img src="assets/spiel/tunnel.jpg" alt="Achteckiger Tunnel ins Körperinnere"></figure>
+    <button class="shot" type="button"><img src="assets/ScreenShot00014.webp" alt="Screenshot 7 aus Photosynthese II" loading="lazy"></button>
+    <button class="shot" type="button"><img src="assets/ScreenShot00007.webp" alt="Screenshot 8 aus Photosynthese II" loading="lazy"></button>
+    <figure><img src="assets/spiel/zellen9.jpg" alt="Rote Zellen in Nahaufnahme"></figure>
+  </div>
+</div>
+</div>
+
+<section id="trailer">
+  <p class="room">Zimmer 2 · Durchleuchtung</p><h2>Trailer</h2>
+  <video controls preload="none" poster="assets/spiel/zellen.jpg" playsinline src="assets/Trailers.mp4">Dein Browser kann das Video nicht abspielen.</video>
+</section>
+
+<section id="ausstellungen">
+  <p class="room">Zimmer 4 · Krankengeschichte</p><h2>Ausstellungen</h2>
+  <ul class="list">
+    <li><b>Examen 25</b><span>documenta-Halle, Kassel</span><time>10.–17.12.2025</time></li>
+    <li><b>FLUID</b><span>Kunsthochschule Kassel</span><time>09.–31.05.2025</time></li>
+    <li><b>Septischer Realismus</b><span>Kunsthochschule Kassel, mit dem Klinikum Kassel</span><time>22.10.–17.11.2024</time></li>
+  </ul>
+  <div class="funding">
+    <h3>Gefördert durch</h3>
+    <div class="logos">
+      <img src="assets/Logo-B.png" alt="Förderlogo 1">
+      <img src="assets/Logo-A.png" alt="Förderlogo 2">
+      <img src="assets/Logo-D.png" alt="Förderlogo 3">
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <p class="room">Zimmer 5 · Rezeptausgabe</p><h2>Download</h2>
+  <p>Version 1.0 · veröffentlicht am 15.02.2026 · ZIP, ca. 2,5 GB</p>
+  <p class="actions"><a class="btn" href="/photosynthese_II.zip" download>Für macOS laden</a><a class="btn ghost" href="https://github.com/punktkomma/Photosynthese" rel="noopener noreferrer">Quellcode auf GitHub</a></p>
+  <p class="muted">Nur für Macs mit M1 oder neuer. Für Intel-Macs und Windows gibt es den Quellcode zum Öffnen im Unreal Editor.</p>
+  <table>
+    <caption>Systemanforderungen</caption>
+    <tr><td></td><th scope="col">Minimum</th><th scope="col">Empfohlen</th></tr>
+    <tr><th scope="row">System</th><td>macOS 15</td><td>macOS 15</td></tr>
+    <tr><th scope="row">Chip</th><td>Apple M1</td><td>Apple M3</td></tr>
+    <tr><th scope="row">RAM</th><td>8 GB</td><td>16 GB</td></tr>
+    <tr><th scope="row">Speicher</th><td>2 GB</td><td>2 GB</td></tr>
+  </table>
+  <p class="muted">Die Software wird „wie sie ist“ ohne Gewährleistung bereitgestellt. Die Haftung ist ausgeschlossen, soweit gesetzlich zulässig.</p>
+</section>
+
+<section id="kontakt">
+  <p class="room">Zimmer 6 · Sprechstunde</p><h2>Kontakt</h2>
+  <p>Bugs, Fragen, Anregungen oder der Download klemmt? Schreib mir:</p>
+  <p class="big"><a href="mailto:i-reply@photosynthese.net">i-reply@photosynthese.net</a></p>
+</section>
+
+<a class="chit" href="#warten" hidden>Ihre Nr. <b></b><span></span></a>
+
+<dialog id="lightbox" aria-label="Screenshot vergrößert"><img alt=""><form method="dialog"><button class="btn ghost">Schließen</button></form></dialog>
+
+</main>
+<footer>
+  <span>© 2026 PHOTOSYNTHESE II</span>
+  <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+</footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
