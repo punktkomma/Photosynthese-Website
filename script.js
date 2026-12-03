@@ -1,4 +1,9 @@
 // Screenshot-Vergrößerung. Keine Cookies, kein Speicher, keine externen Anfragen.
+document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(link => {
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+});
+
 const box = document.getElementById('lightbox');
 if (box) {
   const big = box.querySelector('img');
