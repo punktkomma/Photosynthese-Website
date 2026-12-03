@@ -30,6 +30,8 @@ Für statisches Hosting reicht es aus, die Datei [index.html](index.html) als St
 - Die mediale Galerie enthält Bilder im WebP-Format zur Reduzierung der Ladezeiten.
 - Videos werden erst geladen, wenn sie auf der Seite benötigt werden.
 - Die Download-Datei wird in der Produktion über `/photosynthese_II.zip` bereitgestellt.
+- Persönliche Angaben für Impressum und Datenschutzerklärung stehen in `legal-data.js`. Diese ignorierte Datei aus `legal-data.example.js` erstellen und vor dem Deploy mit den eigenen Angaben füllen.
+- `legal-data.js` muss beim Deployment separat neben den HTML-Dateien bereitgestellt werden. Die Angaben sind auf der Website weiterhin öffentlich sichtbar; `.gitignore` verhindert nur, dass die Datei in Git aufgenommen wird.
 
 ## Kontakt
 

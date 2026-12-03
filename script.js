@@ -4,6 +4,26 @@ document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach(lin
   link.rel = 'noopener noreferrer';
 });
 
+const legalFields = document.querySelectorAll('[data-legal-field]');
+if (legalFields.length > 0) {
+  if (!window.legalData) {
+    throw new Error('legal-data.js fehlt. Erstelle sie aus legal-data.example.js und trage die Angaben ein.');
+  }
+
+  legalFields.forEach(element => {
+    const field = element.dataset.legalField;
+    const value = window.legalData[field];
+    if (typeof value !== 'string' || value.trim() === '') {
+      throw new Error(`Angabe "${field}" fehlt in legal-data.js.`);
+    }
+    element.textContent = value;
+  });
+
+  document.querySelectorAll('[data-legal-email]').forEach(link => {
+    link.href = `mailto:${window.legalData.email}`;
+  });
+}
+
 const box = document.getElementById('lightbox');
 if (box) {
   const big = box.querySelector('img');
